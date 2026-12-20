@@ -20,23 +20,31 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Build Basic debug APK
-        run: ./gradlew assembleBasicDefaultDebug --stacktrace
+      - name: Decode signing keystore
+        env:
+          SIGNING_KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+        run: echo "$SIGNING_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/redroid-store-release.p12"
+      - name: Build Basic release APK
+        env:
+          SIGNING_KEYSTORE_PATH: ${{ runner.temp }}/redroid-store-release.p12
+          SIGNING_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
+        run: ./gradlew assembleBasicDefaultRelease --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: redroid-store-basic-debug
-          path: app/build/outputs/apk/basicDefault/debug/*.apk
-      # Auto-release: every push to main refreshes the v1.0.1 release
+          name: redroid-store-basic-release
+          path: app/build/outputs/apk/basicDefault/release/*.apk
+      # Auto-release: every push to main refreshes the v1.0.2 release
       # with the freshly built APK. Bump tag_name when the version bumps.
-      - name: Publish v1.0.1 release
+      - name: Publish v1.0.2 release
         if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.1
-          name: Redroid Store v1.0.1
+          tag_name: v1.0.2
+          name: Redroid Store v1.0.2
           body: |
-            Redroid Store 1.0.1 — your own app store for Redowansky apps.
+            Redroid Store 1.0.2 — your own app store for Redowansky apps.
+            Signed release build; updates install in place from now on.
             Built from the latest `main`. Install the APK below.
-          files: app/build/outputs/apk/basicDefault/debug/*.apk
+          files: app/build/outputs/apk/basicDefault/release/*.apk
           fail_on_unmatched_files: true

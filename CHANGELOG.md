@@ -1,3 +1,12 @@
+### 1.0.2 (2026-12-20)
+
+* Stable release signing key + signed release build (no more debug
+  builds with a fresh key per CI run) — updates install in place
+  from now on, and the store can update itself from its own repo
+* Note: 1.0.2 is the first build with the production package name
+  `bond.redowansky.redroid` (debug builds were `.debug`), so it
+  installs alongside — then uninstall the old debug one
+
 ### 1.0.1 (2026-12-20)
 
 * Renamed to Redroid Store — "Redroid" already belongs to the

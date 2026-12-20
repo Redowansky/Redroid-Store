@@ -19,8 +19,8 @@ android {
     applicationId = "bond.redowansky.redroid"
     minSdk = 24
     targetSdk = 37
-    versionCode = 1000001
-    versionName = "1.0.1"
+    versionCode = 1000002
+    versionName = "1.0.2"
 
     testInstrumentationRunner = "bond.redowansky.redroid.HiltTestRunner"
   }
@@ -35,12 +35,29 @@ android {
     }
   }
 
+  // Stable release signing: CI provides the keystore via env vars
+  // (GitHub secrets). Without them, release builds stay unsigned so
+  // local builds keep working.
+  signingConfigs {
+    create("release") {
+      val keystorePath = System.getenv("SIGNING_KEYSTORE_PATH")
+      if (keystorePath != null) {
+        storeFile = file(keystorePath)
+        storePassword = System.getenv("SIGNING_KEYSTORE_PASSWORD")
+        keyAlias = "redroidstore"
+        keyPassword = System.getenv("SIGNING_KEYSTORE_PASSWORD")
+      }
+    }
+  }
   buildTypes {
     all { buildConfigField("String", "ACRA_REPORT_EMAIL", "\"pepper@redowansky.bond\"") }
     getByName("release") {
       isMinifyEnabled = true
       isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+      if (System.getenv("SIGNING_KEYSTORE_PATH") != null) {
+        signingConfig = signingConfigs.getByName("release")
+      }
     }
     getByName("debug") {
       applicationIdSuffix = ".debug"

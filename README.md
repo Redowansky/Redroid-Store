@@ -14,9 +14,10 @@ Purple, Teal, Pink) so you can change the app's look whenever you like.
 
 ## Direct download
 
-Every push to `main` builds a debug APK in GitHub Actions and publishes it
-to [Releases](https://github.com/Redowansky/Redroid-Store/releases) — the
-latest release (currently v1.0.1) always carries the freshest APK.
+Every push to `main` builds a signed release APK in GitHub Actions and
+publishes it to
+[Releases](https://github.com/Redowansky/Redroid-Store/releases) — the
+latest release (currently v1.0.2) always carries the freshest APK.
 
 ## Building with Gradle
 
