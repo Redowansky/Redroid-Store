@@ -89,10 +89,12 @@ constructor(
             .setRequiredNetworkType(networkType)
             .build()
         val workRequest =
+          // Redroid: check every 15 minutes (WorkManager's minimum) so
+          // newly pushed apps appear in the catalog almost immediately.
           PeriodicWorkRequestBuilder<RepoUpdateWorker>(
-              repeatInterval = 4,
-              repeatIntervalTimeUnit = TimeUnit.HOURS,
-              flexTimeInterval = 15,
+              repeatInterval = 15,
+              repeatIntervalTimeUnit = MINUTES,
+              flexTimeInterval = 5,
               flexTimeIntervalUnit = MINUTES,
             )
             .setConstraints(constraints)

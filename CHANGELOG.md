@@ -1,3 +1,10 @@
+### 1.0.3 (2026-12-21)
+
+* Catalog now refreshes on every app open, and the background check
+  runs every 15 minutes (was 4 hours)
+* Auto-updates default to "Always (even on mobile data)" instead of
+  "Only on Wi-Fi", so new apps appear without manual repository toggling
+
 ### 1.0.2 (2026-12-20)
 
 * Stable release signing key + signed release build (no more debug

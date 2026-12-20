@@ -31,10 +31,10 @@ object SettingsConstants {
   }
 
   const val PREF_KEY_REPO_AUTO_UPDATES = "repoAutoUpdates"
-  val PREF_DEFAULT_REPO_AUTO_UPDATES = AutoUpdateValues.OnlyWifi.name
+  val PREF_DEFAULT_REPO_AUTO_UPDATES = AutoUpdateValues.Always.name
 
   const val PREF_KEY_APP_AUTO_UPDATES = "appAutoUpdates"
-  val PREF_DEFAULT_APP_AUTO_UPDATES = AutoUpdateValues.OnlyWifi.name
+  val PREF_DEFAULT_APP_AUTO_UPDATES = AutoUpdateValues.Always.name
 
   enum class MirrorChooserValues {
     Random {
@@ -103,9 +103,9 @@ object SettingsConstants {
 
 fun String?.toAutoUpdateValue() =
   try {
-    if (this == null) AutoUpdateValues.OnlyWifi else AutoUpdateValues.valueOf(this)
+    if (this == null) AutoUpdateValues.Always else AutoUpdateValues.valueOf(this)
   } catch (_: IllegalArgumentException) {
-    AutoUpdateValues.OnlyWifi
+    AutoUpdateValues.Always
   }
 
 fun String?.toMirrorChooserValue() =

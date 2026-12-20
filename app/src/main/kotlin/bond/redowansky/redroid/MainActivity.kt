@@ -17,6 +17,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 import mu.KotlinLogging
+import bond.redowansky.redroid.repo.RepoUpdateWorker
 import bond.redowansky.redroid.settings.SettingsManager
 import bond.redowansky.redroid.ui.Main
 import bond.redowansky.redroid.ui.utils.launchSafe
@@ -37,6 +38,9 @@ class MainActivity : AppCompatActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     log.info { "onCreate($savedInstanceState)" }
+    // Redroid: refresh the catalog on every open so newly pushed apps
+    // show up immediately instead of waiting for the periodic check.
+    RepoUpdateWorker.updateNow(this)
     // observe preventScreenshots setting and react to changes
     lifecycleScope.launch {
       // this flow doesn't change when we are paused, so we keep collecting it
