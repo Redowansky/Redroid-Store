@@ -548,7 +548,7 @@ val repoItems =
     RepositoryItem(
       repoId = 1,
       address = "http://example.org",
-      name = "Redroid",
+      name = "Redroid Store",
       icon = null,
       timestamp = System.currentTimeMillis() - HOURS.toMillis(18),
       lastUpdated = System.currentTimeMillis() - 9_999_999,

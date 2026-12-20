@@ -49,7 +49,7 @@ fun AppDonationLink(
 fun GenericAppDonationLinkPreview() {
   AppDonationLink(
     DonateLink(
-      "https://github.com/Redowansky/Redroid",
+      "https://github.com/Redowansky/Redroid-Store",
       DonateType.GENERIC,
       null,
     )
@@ -61,9 +61,9 @@ fun GenericAppDonationLinkPreview() {
 fun LiberapayAppDonationLinkPreview() {
   AppDonationLink(
     DonateLink(
-      "https://github.com/Redowansky/Redroid",
+      "https://github.com/Redowansky/Redroid-Store",
       DonateType.LIBERAPAY,
-      "Redroid",
+      "Redroid Store",
     )
   )
 }

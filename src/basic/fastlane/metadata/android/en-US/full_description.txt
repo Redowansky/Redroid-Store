@@ -1,5 +1,5 @@
-Redroid is Redowan's own app store. It lists the apps he builds — Redowansky Library, Wansky, DrivePool, LockShield, AudioBridge, Glymps and more — all from his own repository, with updates in one place.
+Redroid Store is Redowan's own app store. It lists the apps he builds — Redowansky Library, Wansky, DrivePool, LockShield, AudioBridge, Glymps and more — all from his own repository, with updates in one place.
 
-It is based on the F-Droid client (free and open source, GPL-3.0), rebranded and pointed at Redroid's own repo instead of F-Droid's.
+It is based on the F-Droid client (free and open source, GPL-3.0), rebranded and pointed at Redroid Store's own repo instead of F-Droid's.
 
 Includes a Settings accent picker (Red, Blue, Green, Orange, Purple, Teal, Pink) so you can change the app's look whenever you like.

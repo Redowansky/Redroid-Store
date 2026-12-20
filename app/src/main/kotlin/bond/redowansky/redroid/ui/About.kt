@@ -137,7 +137,7 @@ private fun AboutText() {
   AboutLink(
     text = stringResource(R.string.about_source),
     icon = Icons.Default.Code,
-    onClick = { uriHandler.openUriSafe("https://github.com/Redowansky/Redroid") },
+    onClick = { uriHandler.openUriSafe("https://github.com/Redowansky/Redroid-Store") },
   )
   Text(
     text = stringResource(R.string.about_license),

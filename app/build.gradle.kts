@@ -19,8 +19,8 @@ android {
     applicationId = "bond.redowansky.redroid"
     minSdk = 24
     targetSdk = 37
-    versionCode = 1000000
-    versionName = "1.0.0"
+    versionCode = 1000001
+    versionName = "1.0.1"
 
     testInstrumentationRunner = "bond.redowansky.redroid.HiltTestRunner"
   }

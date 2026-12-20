@@ -1,22 +1,22 @@
-# Redroid
+# Redroid Store
 
-[![Build](https://github.com/Redowansky/Redroid/actions/workflows/build.yml/badge.svg)](https://github.com/Redowansky/Redroid/actions/workflows/build.yml)
+[![Build](https://github.com/Redowansky/Redroid-Store/actions/workflows/build.yml/badge.svg)](https://github.com/Redowansky/Redroid-Store/actions/workflows/build.yml)
 
-**Redroid is Redowan's own app store.** It lists the apps he builds —
+**Redroid Store is Redowan's own app store.** It lists the apps he builds —
 Redowansky Library, Wansky, DrivePool, LockShield, AudioBridge, Glymps and
 more — all from his own repository, with updates in one place.
 
 It is a fork of the [F-Droid client](https://gitlab.com/fdroid/fdroidclient)
-2.0.3, rebranded and pointed at Redroid's own repo instead of F-Droid's.
-Everything the F-Droid client does, Redroid does — Discover, Search, My apps,
-updates — plus a Settings accent picker (Red, Blue, Green, Orange, Purple,
-Teal, Pink) so you can change the app's look whenever you like.
+2.0.3, rebranded and pointed at Redroid Store's own repo instead of F-Droid's.
+Everything the F-Droid client does, Redroid Store does — Discover, Search,
+My apps, updates — plus a Settings accent picker (Red, Blue, Green, Orange,
+Purple, Teal, Pink) so you can change the app's look whenever you like.
 
 ## Direct download
 
-Every push to `main` builds a debug APK in
-[GitHub Actions](https://github.com/Redowansky/Redroid/actions/workflows/build.yml)
-— open the latest run and download the `redroid-basic-debug` artifact.
+Every push to `main` builds a debug APK in GitHub Actions and publishes it
+to [Releases](https://github.com/Redowansky/Redroid-Store/releases) — the
+latest release (currently v1.0.1) always carries the freshest APK.
 
 ## Building with Gradle
 
@@ -24,7 +24,7 @@ Every push to `main` builds a debug APK in
 
 ## The store repo
 
-Redroid's default (and only) repository is the Redroid repo, which lists
+Redroid Store's default (and only) repository is the Redroid Store repo, which lists
 Redowan's apps. The stock F-Droid and F-Droid Archive repos are not included.
 Repo files live in the `repo` setup next to this project; the index is built
 with `fdroidserver`.
@@ -51,7 +51,7 @@ will. Specifically you can redistribute and/or modify it under the terms of the
 published by the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version.
 
-Redroid is a fork of the F-Droid client, which is also GPL-3.0-or-later.
+Redroid Store is a fork of the F-Droid client, which is also GPL-3.0-or-later.
 Some icons are made by [Picol](http://www.flaticon.com/authors/picol),
 [Icomoon](http://www.flaticon.com/authors/icomoon) or
 [Dave Gandy](http://www.flaticon.com/authors/dave-gandy) from

@@ -25,18 +25,18 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: redroid-basic-debug
+          name: redroid-store-basic-debug
           path: app/build/outputs/apk/basicDefault/debug/*.apk
-      # Auto-release: every push to main refreshes the v1.0.0 release
+      # Auto-release: every push to main refreshes the v1.0.1 release
       # with the freshly built APK. Bump tag_name when the version bumps.
-      - name: Publish v1.0.0 release
+      - name: Publish v1.0.1 release
         if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: Redroid v1.0.0
+          tag_name: v1.0.1
+          name: Redroid Store v1.0.1
           body: |
-            Redroid 1.0.0 — your own app store for Redowansky apps.
+            Redroid Store 1.0.1 — your own app store for Redowansky apps.
             Built from the latest `main`. Install the APK below.
           files: app/build/outputs/apk/basicDefault/debug/*.apk
           fail_on_unmatched_files: true
